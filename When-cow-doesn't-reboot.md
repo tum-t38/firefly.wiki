@@ -1,6 +1,3 @@
-# When cow doesn't reboot
-
-
 The disks in Slot 0 & 1 are configured with RAID1 as Virtual Disk 0. It contains the OS and is configured to be bootable in the MegaRAID controller configuration. This controller 
 
 LSI Logic / Symbios Logic MegaRAID SAS 2108 [Liberator] (rev 03)
