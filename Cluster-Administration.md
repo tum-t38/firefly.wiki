@@ -126,3 +126,25 @@ domain                  "/zfs/s02/z05/home"
 domain                  "/zfs/s02/z06/home"
 domain                  "/zfs/s02/z07/home"
 ```
+
+# DNS Entries
+
+Initial settings in `/etc/bind/`
+
+### Adding entries to DNS records
+
+```plaintext
+sudo rndc freeze
+vi /var/cache/bind/...
+# Increment serial numbers!
+sudo rndc reload
+sudo rndc thaw
+```
+
+### Clear DNS cache on laptop
+
+MacOSX:
+
+```plaintext
+sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+```
