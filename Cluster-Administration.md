@@ -148,3 +148,28 @@ MacOSX:
 ```plaintext
 sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
 ```
+
+# Switch Configuration
+
+Main switch is located at 10.152.219.1
+
+### Accessing the main T38 switch
+
+The switch can only be accessed via the Management port. Either plug directly in that port and set an IP address manually on the 10.152.219.x network, or plug the management port into another port of the router.
+
+### Activating SFP28 ports
+
+To use 10G Transceivers in the 25G SFP28 ports, the port speed must be reduced to 10G. This can only be done through the terminal interface by ssh'ing into the switch. For example:
+
+```plaintext
+$ ssh admin@10.152.219.1
+admin@10.152.219.1's password:
+
+FS#config
+Enter configuration commands, one per line.  End with CNTL/Z.
+FS(config)#interface TFGigabitEthernet 0/29
+FS(config-if-TFGigabitEthernet 0/29)#port speed-mode 10G
+Warning: Ports TF0/29, TF0/30, TF0/31, TF0/32 will be set speed mode 10G. Continue? [Y/N]:Y
+FS(config-if-TFGigabitEthernet 0/29)#end
+FS#show interfaces TFGigabitEthernet 0/29
+```
