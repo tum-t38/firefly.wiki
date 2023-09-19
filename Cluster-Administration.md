@@ -173,3 +173,20 @@ Warning: Ports TF0/29, TF0/30, TF0/31, TF0/32 will be set speed mode 10G. Contin
 FS(config-if-TFGigabitEthernet 0/29)#end
 FS#show interfaces TFGigabitEthernet 0/29
 ```
+
+# Adding a new node
+
+General steps:
+
+1.  Enable ssh root access on new nodes. Necessary to ensure configuration files are copied with correct permissions.
+2.  Create patch directories in the cluster configuration setup
+3.  Run the installation script over the list of new nodes
+
+In `~admin/CLUSTER_CONFIG` the directory `t38cn-patch` contains a subset of configuration files that should be broadcast to cluster nodes. There is also a directory for each node that contains a snapshot of files on each node. The idea is to first modify the files in `t38cn-patch`, copy them to the snapshot directories, and then upload those files to each node. 
+
+`gather-all <NODE-list-file>` copies files from each node to its snapshot directory  
+`scatter-all <NODE-list-file>`copies files from each snapshot directory to its node and runs `/etc/T38-UPDATE-SCRIPTS/update`
+
+When a node has just been configured with the OS, the default is to not allow root to login via ssh. On T38 machines, there is a user account `jc` with sudo rights. We use that account to enable root access via ssh. The script `enable-root-ssh`does this by changing `/etc/ssh/sshd_config` to set `PermitRootLogin yes` and restart the ssh server.
+
+`run-new-install` connects to each new node, copies over the files in the snapshot directory and runs `/etc/T38-UPDATE-SCRIPTS/new-install`.
