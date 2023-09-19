@@ -1,3 +1,4 @@
+# General Info
 
 [Daily reports](http://wiki.t38.ph.tum.de:8080/admin/DAILY_REPORTS)
 
@@ -40,3 +41,88 @@ Then go to [https://localhost:4443](https://localhost:4443)
 10.152.219.30  
 129.187.254.32  
 10.156.33.123
+
+# Backups
+
+### Management
+
+Backups are performed with the IBM Tivoli software. Data is stored off-site at the LRZ on tape. Backup nodes are repositories of files. It is recommended that each node store less that 10 million files. Therefore each ZFS raid has its own node. Nodes can be managed through the LRZ website [http://datweb.lrz.de/](http://datweb.lrz.de/)
+
+Backups and restores are initiated on the command line with the [dsmc command](https://www.ibm.com/docs/en/power9?topic=commands-dsmc-command).
+
+### sheep
+
+**WARNING: No backup of complete system!**
+
+-   TSM Nodes:
+    -   T38-SHEEP-1
+
+Crontab:
+
+```plaintext
+00 02 * * *     test -x /etc/tsm-backup && /etc/tsm-backup T38-SHEEP-1
+```
+
+/opt/tivoli/tsm/client/ba/bin/dsm.sys:
+
+```plaintext
+/var/yp/ypfiles/ 
+/etc/ 
+/home/ 
+/opt/t38www/ 
+/opt/wiki/ 
+/opt/wikijs-home/
+```
+
+### pig (s01)
+
+**WARNING: No backup of complete system!**
+
+-   TSM Nodes:
+    -   T38-s01-z01
+    -   T38-s01-z02
+    -   T38-s01-z03
+    -   T38-s01-z04
+
+Crontab:
+
+```plaintext
+00 02 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z01-tsm
+00 00 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z02-tsm
+00 09 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z03-tsm
+00 20 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z04-tsm
+```
+
+/opt/tivoli/tsm/client/ba/bin/dsm.sys:
+
+```plaintext
+domain                  "/zfs/s01/z01/home"
+domain                  "/zfs/s01/z02/home"
+domain                  "/zfs/s01/z03/home"
+domain                  "/zfs/s01/z04/home"
+```
+
+### cow (s02)
+
+**WARNING: No backup of complete system!**
+
+-   TSM Nodes (node names are NOT consistent with the host machine anymore):
+    -   T38-s01-z05
+    -   T38-s01-z06
+    -   T38-s01-z07
+
+Crontab:
+
+```plaintext
+00 18 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z05-tsm
+00 09 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z06-tsm
+00 22 * * *     test -x /etc/tsm-backup-zfs && /etc/tsm-backup-zfs t38-s01-z07-tsm
+```
+
+/opt/tivoli/tsm/client/ba/bin/dsm.sys:
+
+```plaintext
+domain                  "/zfs/s02/z05/home"
+domain                  "/zfs/s02/z06/home"
+domain                  "/zfs/s02/z07/home"
+```
