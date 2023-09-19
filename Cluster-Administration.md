@@ -190,3 +190,33 @@ In `~admin/CLUSTER_CONFIG` the directory `t38cn-patch` contains a subset of conf
 When a node has just been configured with the OS, the default is to not allow root to login via ssh. On T38 machines, there is a user account `jc` with sudo rights. We use that account to enable root access via ssh. The script `enable-root-ssh`does this by changing `/etc/ssh/sshd_config` to set `PermitRootLogin yes` and restart the ssh server.
 
 `run-new-install` connects to each new node, copies over the files in the snapshot directory and runs `/etc/T38-UPDATE-SCRIPTS/new-install`.
+
+# Installing OS on a new node
+
+Ensure tftp on sheep is configured to boot the correct image:
+
+```plaintext
+vi /etc/default/tftpd-hpa
+service tftpd-hpa restart
+service tftpd-hpa status
+```
+
+Add an MAC entry for the node and its IPMI service to the TUM machine list Google Sheet, copy the generated host lines to t38-network.dhcp.
+
+```plaintext
+vi /etc/dhcp/dhcp.conf
+service isc-dhcp-server restart
+service isc-dhcp-server status
+```
+
+Boot the new machine with the network boot option (default on new machines). The BIOS should get the expected BMC address and find the expected IP address for the network boot. The installation menu will appear.
+
+During the configuration the network hardware will be detected. At this point the suggested name of the machine should be the same as listed in the dhcp configuration. If not, the dhcp settings were not correctly detected.
+
+Partion with 96 GB for swap and the rest for OS. Swap at beginning. Don't forget the bootable flag for the OS partition.
+
+Install OpenSSH server and Basic Ubuntu Server.
+
+Install grub to master boot record. Complete installation and reboot. 
+
+Change BIOS boot settings to boot hard drive before network.
