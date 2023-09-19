@@ -1,8 +1,7 @@
-# Cluster Administration
 
 [Daily reports](http://wiki.t38.ph.tum.de:8080/admin/DAILY_REPORTS)
 
-## Important Servers
+### Important Servers
 
 |     |     |     |
 | --- | --- | --- |
@@ -12,7 +11,7 @@
 | hen | 10.152.219.28 | login |
 | sheep | 10.152.219.30 | DNS, DHCP, WikiJS, MagicINFO |
 
-#### Troubleshooting
+### Troubleshooting
 
 By reboot of sheep, DNS may not start properly:
 
@@ -21,7 +20,7 @@ sudo service nis restart
 sudo service rpcbind restart
 ```
 
-#### Firewall
+### Firewall
 
 [https://cust-fw199-a.fw.lrz.de](https://cust-fw199-a.fw.lrz.de/)
 
@@ -33,7 +32,7 @@ ssh sheep -L 4433:cust-fw199-a.fw.lrz.de:443
 
 Then go to [https://localhost:4443](https://localhost:4443)
 
-###### Useful Sections
+##### Useful Sections
 
 -   System / User Manager / Authentication Servers
 -   VPN / OpenVPN / Servers
