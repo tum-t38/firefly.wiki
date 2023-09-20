@@ -3,10 +3,10 @@ Here you can find internal information about the T38 group and computing facilit
 
  
 
-### T38 TUM Website:
+#### T38 TUM Website
 https://www.groups.ph.tum.de/t38/home/
 
  
 
-### Telephone:
+#### Telephone
 Press “01” to get an external line, then dial as normal.
