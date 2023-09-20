@@ -20,7 +20,7 @@ Set disk to offline:
 sudo zpool offline z06 9339617940146627062
 ```
 
-Replace failed disk with new disk. Device path can usually be found in `/var/log/syslog` once the new disk is installed the OS detects it. It will be something like `/dev/sda`However we can't use this name because it may not be persistent across reconfiguration of a pool. We need to use a unique name. To find it:
+Replace failed disk with new disk. Device path can usually be found in `/var/log/syslog` once the new disk is installed the OS detects it. It will be something like `/dev/sda`. However we can't use this name because it may not be persistent across reconfiguration of a pool. We need to use a unique name. To find it:
 
 ```plaintext
 ls -l /dev/disk/by-id/ | grep /sda
