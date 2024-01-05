@@ -220,3 +220,13 @@ Install OpenSSH server and Basic Ubuntu Server.
 Install grub to master boot record. Complete installation and reboot. 
 
 Change BIOS boot settings to boot hard drive before network.
+
+# Link speed too low
+
+The network cards all support at least 1Gb/s. If the link fails to auto detect this try forcing with the command:
+
+```plaintext
+sudo ethtool -s eno1 speed 1000 duplex full autoneg off
+```
+
+Replace eno1 with the appropriate device.
