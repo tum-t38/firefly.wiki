@@ -16,5 +16,7 @@ In Windows after connecting with MS Remote desktop:
 * As admin the service should start, or be restartable.
 
 Locally, setup a port forward:
+
 `ssh -L 8080:localhost:7001 -o PubkeyAuthentication=no -o PreferredAuthentications=password jc@sheep -N`
+
 In a browser, go to http://localhost:8080/MagicInfo/#
