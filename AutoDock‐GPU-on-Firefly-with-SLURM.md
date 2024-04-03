@@ -24,6 +24,12 @@ The procedure is tested for AutoDock-GPU v1.5.3-73 (via executing `./autodock_gp
    
 If this command is successful there should be an executable called `autodock_gpu_64wi` located in the `path/to/AutoDock-GPU/bin` directory. Should you encounter any errors, make sure to fully delete the repo and retry the installation from a clean slate, since step 3 cannot be executed multiple times without risking unexpected behavior. 
 
+Attached you can find a zip directory with a worked minimal example that you can try when you succesfully installed AutoDock-GPU. There are some output files in there, so you can see what is the expected output:
+- ZINC001547201223.xml - Ligand Docking output in XML format.
+- ZINC001547201223.dlg - Ligand Docking output in DLG format (can be opened with PyMOL).
+- slurm_dockingtest-335059.out - SLURM output of unsuccessful run. Fixed by repeating `make DEVICE=GPU NUMWI=64` in the correct directory.
+- slurm_dockingtest-335084.out - SLURM output of successful run. Shows the expected Standard Output of AutoDock-GPU.   
+   
+To run the minimal example simply type `./sbatch_virtual_screening.sh` after completing step 1-4.
 
-
-
+[sbatch_AutoDock-GPU_minimal.zip](https://github.com/tum-t38/firefly/files/14853151/sbatch_AutoDock-GPU_minimal.zip)
