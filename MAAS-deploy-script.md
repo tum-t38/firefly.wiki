@@ -134,6 +134,20 @@ sudo systemctl daemon-reload
 sudo systemctl enable slurmd
 sudo systemctl start slurmd
 
+(cat <<"EOF"
+blacklist vga16fb
+blacklist nouveau
+blacklist rivafb
+blacklist nvidiafb
+blacklist rivatv
+EOF
+) | sudo tee -a /etc/modprobe.d/blacklist.conf > /dev/null
+
+sudo update-initramfs -u
+
+sudo modprobe -r nouveau
+sudo sh /apps/gpu-drivers/cuda_12.9.1_575.57.08_linux.run --silent --driver
+
 
 
 (cat <<"EOF"
@@ -154,7 +168,7 @@ nvidia-smi -pm 1
 
 exit 0
 EOF
-      ) | sudo tee /etc/rc.local > /dev/null
+) | sudo tee /etc/rc.local > /dev/null
 
 sudo chmod +x /etc/rc.local
 
