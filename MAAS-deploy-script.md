@@ -1,14 +1,15 @@
-```bash
+```
 #!/bin/bash
 
-sudo apt-get install csh htop bison libssl-dev libacl1-dev sqlite sqlite3 libsqlite3-dev pkg-config liburcu-dev autotools-dev automake libtool libxml2-dev attr nfs-common rpcbind nis xorg build-essential lmod hwloc libgmp-dev libmpc-dev zip m4 zip libgmp-dev libmpc-dev flex zlib1g-dev libbz2-dev ntp csh bc nethogs sysstat p7zip-full sysstat libc6-dev libtachyon-mt-0 libtachyon-mt-0-dev libnetcdf-dev freeglut3-dev libglew-dev libfreetype-dev glew-utils libssl-dev texinfo tk-dev mesa-utils libssh2-1-dev libncurses-dev
+sudo apt-get install csh htop bison libssl-dev libacl1-dev sqlite3 libsqlite3-dev pkg-config liburcu-dev autotools-dev automake libtool libxml2-dev attr nfs-common rpcbind nis xorg build-essential lmod hwloc libgmp-dev libmpc-dev zip m4 zip libgmp-dev libmpc-dev flex zlib1g-dev libbz2-dev ntp csh bc nethogs sysstat p7zip-full sysstat libc6-dev libtachyon-mt-0 libtachyon-mt-0-dev libnetcdf-dev freeglut3-dev libglew-dev libfreetype-dev glew-utils libssl-dev texinfo tk-dev mesa-utils libssh2-1-dev libncurses-dev
 
 sudo tee -a /etc/fstab <<EOF
-dragon:/home    /work           nfs defaults      0 0
-hen:/apps       /apps           nfs defaults      0 0
-pig:/zfs/s01    /zfs/s01        nfs defaults      0 0
+dragon.t38.ph.tum.de:/home    /work           nfs defaults      0 0
+hen.t38.ph.tum.de:/apps       /apps           nfs defaults      0 0
+pig.t38.ph.tum.de:/zfs/s01    /zfs/s01        nfs defaults      0 0
 EOF
 
+sudo mkdir -p /apps /work /zfs/s01
 sudo mount -a
 
 sudo echo "domain t38.ph.tum.de server nissrv" | sudo tee -a /etc/yp.conf
@@ -45,6 +46,89 @@ sudo chmod +x /etc/rc.local
 sudo sed -i 's/^IPAddressDeny/#IPAddressDeny/' /lib/systemd/system/systemd-logind.service
 sudo systemctl daemon-reload
 sudo systemctl restart systemd-logind
+
+(
+base64 -d <<EOF 
+mG7aoBht/Hmv2pjh4u+ofeSVkZO4dYZWwELPkLnY0auR7JaY3PQf308uXFEMecgBg3SB6d8IiYJ9
+gO3O+pF/nFAHylCnv4aKfQut1jJ5vD0NgKMsb8eMabR5XLk3YbKyQKPiiqoQk+0P8SvBOaJWYio/
+4N7J14JHUZyyrG/U0dsMv8/0xffnHmZqcE//+rMvyiihbtn+3NuuM3+APfCAIGswuVnhJaFt9TCy
+9wqCRgTwh1epM9uGYBEtOkoSG8jzw3yPCDy8t5mnmoBx06jkhIPo0JPWmTnnyaKzZKZ7zcmyWVBE
+FxcHSZHQ1UOfN5tHvVF1s1F8CrQq+X7cNazjFZUpBS+MWZqE64K3hlQuBTwwhPtvc6L4bv0Na1me
+SoJwbMLt4TCctwBXzSdn3UVdHmzWfT25TJFwNZn/D0c8uqoVjt60XgGxumKo9tF4Qe+ESvgrKdPg
+DEnU7TVjpXWWA0yVy1pRhwQlBOQ8Nb+BbVQP8IZSC/z/eglH8uCFTeB0qImSW6VDNPOMZQqDElrR
+3me5T42yIsIsNbnZZ2BNIlpu6WOQ1okmQzHy6zd1m+V7RG9bn/jafojIkeIQ0AiUJmKc0K3Q2XTm
+5dRRjQumrZ7oY6/42a7PaiCCnwxSEaqCwQ3imsWEcJijiAtusntC1BQMwR1gCFzuB0ff8tEL5qbk
+qpzGRxaD6VYwk750OqI1OvyNdhXLEQfJllCzUbo7Hv9lACKa0xXJYSCLEsxz1gDwrfimLS2dT3er
+zQ3ZoGP20PUTeSfZ0hOmZJHJdhW+Xn5UyiKQhIvVDb2u0UPEnOfBGiUyd2NsqsxDxt0MzvTEFrKv
++3IXt9DVjimIXb/2mfUKEF1UyghA4VuS94nq242aYlhh92FupRSWvKTLKxqApSlwlKY49eVMSPmF
+f+C2Cb7xY+/L6NTo+a+SbejO92EHdmvovhY6eeOKB+viDXFbFbt1os2mAHqFHVLwdxN6/msoXKPQ
+0+O7HDExVuftiR8eGFszi0i4pUPAFb6lplFiTQqSWd6kF7jZ9fGv81oO+OKQLi725nLP1FcT41yg
+h1dFQcEqGz61V5RZ5TXHDaieL8vTcnjKjPNdxMtXRgGGQG5gQHwErOO/v0GAOBC/SlsHwn1qlv1A
+UfPsowuXxlaIIwYJpLPzRMZmR2Hp5tKutspVvo1soEAcbpHT+zaN08NpWTLkbVcJxXYDzpchRoR/
+lxfIBgoKB/K+DlqdaE/Zw47qn2OEjFYUfP4nkQ9JmtkFKiWp+ZLBSfVMWtQEAVSR/FeEjLvKUXPr
+Zwxsfrm02iYiYrOZgL6w6Cz/36F0TfACUfgBuiF+MPvX7hbFJfheiJqffd/b2Ip9lCB9t/3+FQ==
+EOF
+) | sudo tee /etc/munge/munge.key > /dev/null 
+
+sudo sed -i '/^munge:/d' /etc/passwd
+sudo sed -i '/^munge:/d' /etc/shadow
+sudo sed -i '/^munge:/d' /etc/group
+
+(cat <<EOF
+munge:x:64029:64029::/nonexistent:/bin/false
+slurm:x:64030:64030::/nonexistent:/bin/false
++::::::
+EOF
+) | sudo tee -a /etc/passwd > /dev/null 
+
+(cat <<EOF
+slurm:*:17227:0:99999:7:::
+munge:*:17227:0:99999:7:::
++::::::::
+EOF
+) | sudo tee -a /etc/shadow > /dev/null 
+
+(cat <<EOF
+munge:x:130:
++::
+EOF
+) | sudo tee -a /etc/group > /dev/null 
+
+(cat <<EOF
+[Unit]
+Description=Slurm node daemon
+After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
+RequiresMountsFor=/zfs
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/sysconfig/slurmd
+ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D $SLURMD_OPTIONS
+ExecReload=/bin/kill -HUP
+#RuntimeDirectory=slurm
+#RuntimeDirectoryMode=0775
+#PIDFile=/run/slurm/slurmd.pid
+KillMode=process
+LimitNOFILE=131072
+LimitMEMLOCK=infinity
+LimitSTACK=infinity
+Delegate=yes
+TasksMax=infinity
+
+[Install]
+WantedBy=multi-user.target
+EOF
+) | sudo tee /etc/systemd/system/slurmd.service > /dev/null
+
+sudo mkdir -p /var/log/slurm/ && sudo chown -R slurm /var/log/slurm/
+sudo mkdir -p /var/run/slurm/ && sudo chown -R slurm /var/run/slurm/
+sudo mkdir -p /var/lib/slurm/ && sudo chown -R slurm /var/lib/slurm/
+
+
+sudo systemctl daemon-reload
+
+sudo systemctl enable slurmd
+sudo systemctl start slurmd
 
 
 ```
