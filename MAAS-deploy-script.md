@@ -98,43 +98,6 @@ sudo systemctl start ypbind
 
 
 
-
-(cat <<"EOF"
-[Unit]
-Description=Slurm node daemon
-After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
-RequiresMountsFor=/zfs
-
-[Service]
-Type=simple
-EnvironmentFile=-/etc/sysconfig/slurmd
-ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D
-ExecReload=/bin/kill -HUP
-#RuntimeDirectory=slurm
-#RuntimeDirectoryMode=0775
-#PIDFile=/run/slurm/slurmd.pid
-KillMode=process
-LimitNOFILE=131072
-LimitMEMLOCK=infinity
-LimitSTACK=infinity
-Delegate=yes
-TasksMax=infinity
-
-[Install]
-WantedBy=multi-user.target
-EOF
-) | sudo tee /etc/systemd/system/slurmd.service > /dev/null
-
-sudo mkdir -p /var/log/slurm/ && sudo chown -R slurm /var/log/slurm/
-sudo mkdir -p /var/run/slurm/ && sudo chown -R slurm /var/run/slurm/
-sudo mkdir -p /var/lib/slurm/ && sudo chown -R slurm /var/lib/slurm/
-
-
-sudo systemctl daemon-reload
-
-sudo systemctl enable slurmd
-sudo systemctl start slurmd
-
 (cat <<"EOF"
 blacklist vga16fb
 blacklist nouveau
@@ -181,5 +144,46 @@ sudo sed -i 's/^IPAddressDeny/#IPAddressDeny/' /lib/systemd/system/systemd-login
 sudo systemctl daemon-reload
 sudo systemctl restart systemd-logind
 
+
+
+
+
+(cat <<"EOF"
+[Unit]
+Description=Slurm node daemon
+After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
+RequiresMountsFor=/zfs
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/sysconfig/slurmd
+ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D
+ExecReload=/bin/kill -HUP
+#RuntimeDirectory=slurm
+#RuntimeDirectoryMode=0775
+#PIDFile=/run/slurm/slurmd.pid
+KillMode=process
+LimitNOFILE=131072
+LimitMEMLOCK=infinity
+LimitSTACK=infinity
+Delegate=yes
+TasksMax=infinity
+
+[Install]
+WantedBy=multi-user.target
+EOF
+) | sudo tee /etc/systemd/system/slurmd.service > /dev/null
+
+sudo mkdir -p /var/log/slurm/ && sudo chown -R slurm /var/log/slurm/
+sudo mkdir -p /var/run/slurm/ && sudo chown -R slurm /var/run/slurm/
+sudo mkdir -p /var/lib/slurm/ && sudo chown -R slurm /var/lib/slurm/
+
+
+sudo systemctl daemon-reload
+
+sudo nvidia-smi -pm 1
+
+sudo systemctl enable slurmd
+sudo systemctl start slurmd
 
 ```
