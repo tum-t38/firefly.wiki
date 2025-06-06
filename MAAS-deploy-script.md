@@ -12,40 +12,6 @@ EOF
 sudo mkdir -p /apps /work /zfs/s01
 sudo mount -a
 
-sudo echo "domain t38.ph.tum.de server nissrv" | sudo tee -a /etc/yp.conf
-cd /var/yp && sudo make
-
-sudo sed -i 's/YPBINDARGS=/YPBINDARGS=-no-dbus -broadcast /' /etc/default/nis
-
-(cat <<EOF
-#!/bin/sh -e
-#
-# rc.local
-#
-# This script is executed at the end of each multiuser runlevel.
-# Make sure that the script will "exit 0" on success or any other
-# value on error.
-#
-# In order to enable or disable this script just change the execution
-# bits.
-#
-# By default this script does nothing.
-
-nvidia-smi -pm 1
-
-exit 0
-EOF
-      ) | sudo tee /etc/rc.local > /dev/null
-
-sudo chmod +x /etc/rc.local
-
-##
-## fix stalling ssh login
-## https://github.com/systemd/systemd/issues/7074
-##
-sudo sed -i 's/^IPAddressDeny/#IPAddressDeny/' /lib/systemd/system/systemd-logind.service
-sudo systemctl daemon-reload
-sudo systemctl restart systemd-logind
 
 (
 base64 -d <<EOF 
@@ -94,7 +60,45 @@ munge:x:130:
 EOF
 ) | sudo tee -a /etc/group > /dev/null 
 
-(cat <<EOF
+
+echo "domain t38.ph.tum.de server nissrv.t38.ph.tum.de" | sudo tee -a /etc/yp.conf
+echo "t38.ph.tum.de" | sudo tee /etc/defaultdomain
+sudo sed -i 's/YPBINDARGS=/YPBINDARGS=-no-dbus -broadcast /' /etc/default/nis
+
+cd /var/yp && sudo make
+
+
+(cat <<"EOF"
+# /etc/nsswitch.conf
+#
+# Example configuration of GNU Name Service Switch functionality.
+# If you have the `glibc-doc-reference' and `info' packages installed, try:
+# `info libc "Name Service Switch"' for information about this file.
+
+passwd:         compat systemd
+group:          compat systemd
+shadow:         compat
+gshadow:        files
+
+hosts:          files dns
+networks:       files
+
+protocols:      db files
+services:       db files
+ethers:         db files
+rpc:            db files
+
+netgroup:       nis
+EOF
+) | sudo tee /etc/nsswitch.conf > /dev/null
+
+sudo systemctl enable ypbind
+sudo systemctl start ypbind
+
+
+
+
+(cat <<"EOF"
 [Unit]
 Description=Slurm node daemon
 After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
@@ -129,6 +133,38 @@ sudo systemctl daemon-reload
 
 sudo systemctl enable slurmd
 sudo systemctl start slurmd
+
+
+
+(cat <<"EOF"
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+
+nvidia-smi -pm 1
+
+exit 0
+EOF
+      ) | sudo tee /etc/rc.local > /dev/null
+
+sudo chmod +x /etc/rc.local
+
+##
+## fix stalling ssh login
+## https://github.com/systemd/systemd/issues/7074
+##
+sudo sed -i 's/^IPAddressDeny/#IPAddressDeny/' /lib/systemd/system/systemd-logind.service
+sudo systemctl daemon-reload
+sudo systemctl restart systemd-logind
 
 
 ```
