@@ -108,7 +108,7 @@ RequiresMountsFor=/zfs
 [Service]
 Type=simple
 EnvironmentFile=-/etc/sysconfig/slurmd
-ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D $SLURMD_OPTIONS
+ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D
 ExecReload=/bin/kill -HUP
 #RuntimeDirectory=slurm
 #RuntimeDirectoryMode=0775
