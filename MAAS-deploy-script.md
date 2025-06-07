@@ -204,4 +204,27 @@ sudo nvidia-smi -pm 1
 sudo systemctl enable slurmd
 sudo systemctl start slurmd
 
+
+echo 'module load GnuEnv' > /etc/profile.d/z01_lmod.sh
+echo 'export WORK=/work/$USER' > /etc/profile.d/env.sh
+echo 'export PATH=$PATH:/apps/t38' > /etc/profile.d/t38apps.sh
+
+(cat <<"EOF"
+export PATH=/apps/slurm/latest/bin:$PATH
+export LD_LIBRARY_PATH=/apps/slurm/latest/lib:$LD_LIBRARY_PATH
+#export SINFO_FORMAT="%.40N %.30G %.6D %.9z %.11T"
+export SINFO_SORT="#P,-E,-t,-G"
+export SINFO_FORMAT="%30N %6c %12G %50b %.11T %E"
+#export SQUEUE_FORMAT="%.11u %.6i  %28j %.2D %.4C  %16b %.10T %.13M %.10r %.20S %.13L  %N"
+#export SQUEUE_FORMAT="%.11u %.9i %28j %.2D %.4C %.6b %.10T %.13M %.10r %.20S %.13L %.20N %50f"
+export SQUEUE_FORMAT2="UserName:.15  ,JobID:.7  ,Name:24 ,State:.10 ,TimeUsed:.11 ,Reason:.10 ,StartTime:.20 ,TimeLeft:.13 ,tres-alloc:45 ,NodeList:.20 ,Feature:50"
+#export SQUEUE_USERS=$USER
+EOF
+) | sudo tee /etc/profile.d/slurm.sh > /dev/null
+
+sudo rm -f /etc/profile.d/lmod.sh
+sudo ln -s /apps/lmod/lmod/init/cshrc /etc/profile.d/z00_lmod.csh
+sudo ln -s /apps/lmod/lmod/init/profile /etc/profile.d/z00_lmod.sh
+
+
 ```
