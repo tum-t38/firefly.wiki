@@ -187,14 +187,14 @@ sudo chown -R munge:munge /var/log/munge
 sudo chown -R munge:munge /var/run/munge
 sudo chown -R munge:munge /etc/munge
 
-sudo echo “d /var/lib/munge 0755 munge munge -“ >> /usr/lib/tmpfiles.d/munge.conf
-sudo echo “d /var/log/munge 0755 munge munge -“ >> /usr/lib/tmpfiles.d/munge.conf
-sudo echo “d /var/run/munge 0755 munge munge -“ >> /usr/lib/tmpfiles.d/munge.conf
-sudo echo “d /etc/munge     0755 munge munge -“ >> /usr/lib/tmpfiles.d/munge.conf
+sudo echo "d /var/lib/munge 0755 munge munge -" >  /usr/lib/tmpfiles.d/munge.conf
+sudo echo "d /var/log/munge 0755 munge munge -" >> /usr/lib/tmpfiles.d/munge.conf
+sudo echo "d /var/run/munge 0755 munge munge -" >> /usr/lib/tmpfiles.d/munge.conf
+sudo echo "d /etc/munge     0755 munge munge -" >> /usr/lib/tmpfiles.d/munge.conf
 
-sudo echo “d /var/lib/slurm 0755 slurm slurm -“ >> /usr/lib/tmpfiles.d/slurm.conf
-sudo echo “d /var/log/slurm 0755 slurm slurm -“ >> /usr/lib/tmpfiles.d/slurm.conf
-sudo echo “d /var/run/slurm 0755 slurm slurm -“ >> /usr/lib/tmpfiles.d/slurm.conf
+sudo echo "d /var/lib/slurm 0755 slurm slurm -" >  /usr/lib/tmpfiles.d/slurm.conf
+sudo echo "d /var/log/slurm 0755 slurm slurm -" >> /usr/lib/tmpfiles.d/slurm.conf
+sudo echo "d /var/run/slurm 0755 slurm slurm -" >> /usr/lib/tmpfiles.d/slurm.conf
 
 
 sudo systemctl daemon-reload
