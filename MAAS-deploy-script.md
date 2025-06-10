@@ -227,4 +227,10 @@ sudo ln -s /apps/lmod/lmod/init/cshrc /etc/profile.d/z00_lmod.csh
 sudo ln -s /apps/lmod/lmod/init/profile /etc/profile.d/z00_lmod.sh
 
 
+#
+# For spack
+#
+sudo apt install bzip2 ca-certificates g++ gcc gfortran git gzip lsb-release patch python3 tar unzip xz-utils zstd
+
+
 ```
