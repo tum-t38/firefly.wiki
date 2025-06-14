@@ -65,7 +65,7 @@ EOF
 
 (cat <<EOF
 munge:x:130:
-+::
++:::
 EOF
 ) | sudo tee -a /etc/group > /dev/null 
 
@@ -233,6 +233,9 @@ sudo ln -s /apps/lmod/lmod/init/profile /etc/profile.d/z00_lmod.sh
 
 
 sudo systemctl restart munge
+
+sudo echo "KbdInteractiveAuthentication yes" > /etc/ssh/sshd_config.d/99-t38.conf
+sudo systemctl restart ssh
 
 #
 # For spack
