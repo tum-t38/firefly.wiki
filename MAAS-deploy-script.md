@@ -210,7 +210,7 @@ sudo systemctl enable slurmd
 sudo systemctl start slurmd
 
 
-echo 'module load GnuEnv' > /etc/profile.d/z01_lmod.sh
+#echo 'module load GnuEnv' > /etc/profile.d/z01_lmod.sh
 echo 'export WORK=/work/$USER' > /etc/profile.d/env.sh
 echo 'export PATH=$PATH:/apps/t38' > /etc/profile.d/t38apps.sh
 
