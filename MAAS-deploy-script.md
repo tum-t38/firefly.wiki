@@ -12,6 +12,7 @@ dragon.t38.ph.tum.de:/home    /work           nfs defaults      0 0
 hen.t38.ph.tum.de:/apps       /apps           nfs defaults      0 0
 pig.t38.ph.tum.de:/zfs/s01    /zfs/s01        nfs defaults      0 0
 EOF
+sudo systemctl daemon-reload
 
 sudo mkdir -p /apps /work /zfs/s01
 sudo mount -a
