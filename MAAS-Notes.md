@@ -1,0 +1,1 @@
+maas login maasadmin http://10.152.219.70:5240/MAAS $(maas apikey --username=maasadmin)
