@@ -232,6 +232,8 @@ sudo ln -s /apps/lmod/lmod/init/cshrc /etc/profile.d/z00_lmod.csh
 sudo ln -s /apps/lmod/lmod/init/profile /etc/profile.d/z00_lmod.sh
 
 
+sudo systemctl restart munge
+
 #
 # For spack
 #
