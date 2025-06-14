@@ -57,8 +57,8 @@ EOF
 ) | sudo tee -a /etc/passwd > /dev/null 
 
 (cat <<EOF
-slurm:*:17227:0:99999:7:::
 munge:*:17227:0:99999:7:::
+slurm:*:17227:0:99999:7:::
 +::::::::
 EOF
 ) | sudo tee -a /etc/shadow > /dev/null 
