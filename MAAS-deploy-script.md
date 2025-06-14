@@ -155,22 +155,47 @@ sudo systemctl restart systemd-logind
 
 
 
-
+# (cat <<"EOF"
+# [Unit]
+# Description=Slurm node daemon
+# After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
+# RequiresMountsFor=/zfs
+# 
+# [Service]
+# Type=simple
+# EnvironmentFile=-/etc/sysconfig/slurmd
+# ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D
+# ExecReload=/bin/kill -HUP
+# #RuntimeDirectory=slurm
+# #RuntimeDirectoryMode=0775
+# #PIDFile=/run/slurm/slurmd.pid
+# KillMode=process
+# LimitNOFILE=131072
+# LimitMEMLOCK=infinity
+# LimitSTACK=infinity
+# Delegate=yes
+# TasksMax=infinity
+# 
+# [Install]
+# WantedBy=multi-user.target
+# EOF
+# ) | sudo tee /etc/systemd/system/slurmd.service > /dev/null
 
 (cat <<"EOF"
 [Unit]
 Description=Slurm node daemon
-After=munge.service network-online.target remote-fs.target nss-user-lookup.target nis.service
-RequiresMountsFor=/zfs
+After=munge.service network-online.target remote-fs.target sssd.service
+Wants=network-online.target
+#ConditionPathExists=/apps/slurm/25.05.0/etc/slurm.conf
 
 [Service]
-Type=simple
+Type=notify
 EnvironmentFile=-/etc/sysconfig/slurmd
-ExecStart=/apps/slurm/20.11.8/sbin/slurmd -D
-ExecReload=/bin/kill -HUP
-#RuntimeDirectory=slurm
-#RuntimeDirectoryMode=0775
-#PIDFile=/run/slurm/slurmd.pid
+EnvironmentFile=-/etc/default/slurmd
+RuntimeDirectory=slurm
+RuntimeDirectoryMode=0755
+ExecStart=/apps/slurm/25.05.0/sbin/slurmd --systemd $SLURMD_OPTIONS
+ExecReload=/bin/kill -HUP $MAINPID
 KillMode=process
 LimitNOFILE=131072
 LimitMEMLOCK=infinity
@@ -178,10 +203,19 @@ LimitSTACK=infinity
 Delegate=yes
 TasksMax=infinity
 
+# Uncomment the following lines to disable logging through journald.
+# NOTE: It may be preferable to set these through an override file instead.
+#StandardOutput=null
+#StandardError=null
+
 [Install]
 WantedBy=multi-user.target
 EOF
 ) | sudo tee /etc/systemd/system/slurmd.service > /dev/null
+
+
+
+
 
 sudo mkdir -p /var/log/slurm/ && sudo chown -R slurm /var/log/slurm/
 sudo mkdir -p /var/run/slurm/ && sudo chown -R slurm /var/run/slurm/
@@ -191,6 +225,9 @@ sudo chown -R munge:munge /var/lib/munge
 sudo chown -R munge:munge /var/log/munge
 sudo chown -R munge:munge /var/run/munge
 sudo chown -R munge:munge /etc/munge
+
+sudo mkdir -p /run/slurm/ && sudo chown -R slurm /var/run/slurm/
+
 
 sudo echo "d /var/lib/munge 0755 munge munge -" >  /usr/lib/tmpfiles.d/munge.conf
 sudo echo "d /var/log/munge 0755 munge munge -" >> /usr/lib/tmpfiles.d/munge.conf
