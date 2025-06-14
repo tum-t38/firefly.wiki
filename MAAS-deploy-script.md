@@ -45,6 +45,10 @@ sudo sed -i '/^munge:/d' /etc/passwd
 sudo sed -i '/^munge:/d' /etc/shadow
 sudo sed -i '/^munge:/d' /etc/group
 
+sudo sed -i '/^+::::::/d' /etc/passwd
+sudo sed -i '/^+::::::::/d' /etc/shadow
+sudo sed -i '/^+::/d' /etc/group
+
 (cat <<EOF
 munge:x:64029:64029::/nonexistent:/bin/false
 slurm:x:64030:64030::/nonexistent:/bin/false
