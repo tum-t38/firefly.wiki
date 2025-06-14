@@ -1,5 +1,6 @@
 ## Common Issues
 
+PROBLEM
 
 ```
 $ spack load <package>
@@ -7,5 +8,7 @@ $ spack load <package>
 gcc@13.3.0 languages:='c,c++,fortran'
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
+
 SOLUTION
+
 Remove the `.spack` directory in `$HOME`
