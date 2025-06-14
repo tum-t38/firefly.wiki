@@ -31,7 +31,7 @@ Use port forwarding to access it outside the T38 network:
 ssh sheep -L 4433:cust-fw199-a.fw.lrz.de:443
 ```
 
-Then go to [https://localhost:4443](https://localhost:4443)
+Then go to [https://localhost:4433](https://localhost:4433)
 
 ##### Useful Sections
 
