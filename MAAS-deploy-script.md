@@ -6,6 +6,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get -y install csh htop bison libssl-dev
 echo "Domains=t38.ph.tum.de" | sudo tee -a /etc/systemd/resolved.conf
 sudo systemctl restart systemd-resolved
 
+sudo timedatectl set-timezone Europe/Berlin
 
 sudo tee -a /etc/fstab <<EOF
 dragon.t38.ph.tum.de:/home    /work           nfs defaults      0 0
@@ -75,6 +76,7 @@ echo "t38.ph.tum.de" | sudo tee /etc/defaultdomain
 
 ## sudo sed -i 's/YPBINDARGS=/YPBINDARGS=-no-dbus -broadcast /' /etc/default/nis
 
+sudo sed -i 's/\/bin\/domainname/\/usr\/bin\/dnsdomainname/' Makefile
 cd /var/yp && sudo make
 
 
