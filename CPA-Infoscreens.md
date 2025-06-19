@@ -20,3 +20,8 @@ Locally, setup a port forward:
 `ssh -L 8080:localhost:7001 -o PubkeyAuthentication=no -o PreferredAuthentications=password jc@sheep -N`
 
 In a browser, go to http://localhost:8080/MagicInfo/#
+
+## Network Configuration
+
+The network of the running VM is set to use NAT with port forwarding of 7001 to 7001
+![image](https://github.com/user-attachments/assets/c509fb00-2a5e-42e3-b840-d18a99a179ed)
