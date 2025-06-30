@@ -9,6 +9,8 @@ sheep is running a [VirtualBox](https://www.virtualbox.org/) VM running Windows 
 * Restart: `sudo vboxmanage controlvm "Windows 10" reset`
 * Start VM Gui: sudo virtualbox
 
+It seems important to start a web browser at go first to localhost:7001/MagicInfo when the VM or service is restarted.
+
 In Windows after connecting with MS Remote desktop:
 * Log in 
 * run cmd.exe and be sure to select "Run as Administrator"
