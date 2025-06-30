@@ -7,6 +7,7 @@ sheep is running a [VirtualBox](https://www.virtualbox.org/) VM running Windows 
 * Started with `sudo VBoxHeadless -s "Windows 10"`
 * Check status: `sudo vboxmanage list vms [--long]`
 * Restart: `sudo vboxmanage controlvm "Windows 10" reset`
+* Start VM Gui: sudo virtualbox
 
 In Windows after connecting with MS Remote desktop:
 * Log in 
