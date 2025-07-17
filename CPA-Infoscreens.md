@@ -5,6 +5,7 @@
 sheep is running a [VirtualBox](https://www.virtualbox.org/) VM running Windows which is reachable via MS Remote desktop at `10.152.219.30:3389`
 
 * Started with `sudo VBoxHeadless -s "Windows 10"`
+  * This should be started inside screen!
   * (Try starting with `VBoxManage startvm "Windows 10" --type headless` which will auto-background the task)
 * Check status: `sudo vboxmanage list vms [--long]`
 * Restart: `sudo vboxmanage controlvm "Windows 10" reset`
