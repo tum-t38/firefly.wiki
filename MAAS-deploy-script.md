@@ -76,7 +76,7 @@ echo "t38.ph.tum.de" | sudo tee /etc/defaultdomain
 
 ## sudo sed -i 's/YPBINDARGS=/YPBINDARGS=-no-dbus -broadcast /' /etc/default/nis
 
-sudo sed -i 's/\/bin\/domainname/\/usr\/bin\/dnsdomainname/' Makefile
+sudo sed -i 's/\/bin\/domainname/\/usr\/bin\/dnsdomainname/' /var/yp/Makefile
 cd /var/yp && sudo make
 
 
