@@ -6,6 +6,17 @@ sudo maas login jc http://10.152.219.70:5240/MAAS $(maas apikey --username=jc)
 # MAAS restart
 
 sudo snap restart maas
+sudo snap services maas.pebble
+
+# Todo
+
+On reboot following things aren't automatic
+
+- mkdir /run/munge && chown -R munge:munge /run/munge
+- echo "Domains=t38.ph.tum.de" | sudo tee -a /etc/systemd/resolved.conf && sudo systemctl restart systemd-resolved
+- systemctl start munged
+- /apps/slurm/latest/sbin/slurmdbd
+- /apps/slurm/latest/sbin/slurmctld
 
 
 # New node installation checklist with MAAS
