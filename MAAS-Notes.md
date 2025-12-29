@@ -3,6 +3,10 @@
 sudo maas login maasadmin http://10.152.219.70:5240/MAAS $(maas apikey --username=maasadmin)
 sudo maas login jc http://10.152.219.70:5240/MAAS $(maas apikey --username=jc)
 
+# MAAS restart
+
+sudo snap restart maas
+
 
 # New node installation checklist with MAAS
 
