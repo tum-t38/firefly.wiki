@@ -141,6 +141,15 @@ sudo sh /apps/gpu-drivers/cuda_12.9.1_575.57.08_linux.run --silent --driver
 
 nvidia-smi -pm 1
 
+if [[ $HOSTNAME == "t38cn056" ]]; then
+    #nvidia-smi -mig 1
+
+    nvidia-smi mig -i 0  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 1  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 2  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 3  -cgi 14,1g.24gb -C
+fi
+
 exit 0
 EOF
 ) | sudo tee /etc/rc.local > /dev/null
@@ -282,5 +291,15 @@ sudo systemctl restart ssh
 #
 sudo DEBIAN_FRONTEND=noninteractive apt-get -y install bzip2 ca-certificates g++ gcc gfortran git gzip lsb-release patch python3 tar unzip xz-utils zstd
 
+if [[ $HOSTNAME == "t38cn056" ]]; then
+    nvidia-smi -mig 1
+
+    nvidia-smi mig -i 0  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 1  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 2  -cgi 14,1g.24gb -C
+    nvidia-smi mig -i 3  -cgi 14,1g.24gb -C
+fi
+
+shutdown -r now
 
 ```
