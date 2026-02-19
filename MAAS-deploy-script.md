@@ -122,6 +122,7 @@ sudo update-initramfs -u
 
 sudo modprobe -r nouveau
 sudo sh /apps/gpu-drivers/cuda_12.9.1_575.57.08_linux.run --silent --driver
+sudo update-initramfs -u
 
 
 
