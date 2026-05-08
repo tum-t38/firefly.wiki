@@ -301,6 +301,17 @@ if [[ $HOSTNAME == "t38cn056" ]]; then
     nvidia-smi mig -i 3  -cgi 14,1g.24gb -C
 fi
 
+#
+# Security Mitigations
+#
+
+# Dirty Defrag
+# https://github.com/V4bel/dirtyfrag
+sh -c "printf 'install esp4 /bin/false\ninstall esp6 /bin/false\ninstall rxrpc /bin/false\n' > /etc/modprobe.d/dirtyfrag.conf; rmmod esp4 esp6 rxrpc 2>/dev/null; true"
+
+# Copy Fail
+echo "install algif_aead /bin/false" | sudo tee /etc/modprobe.d/manual-disable-algif_aead.conf
+
 shutdown -r now
 
 ```
