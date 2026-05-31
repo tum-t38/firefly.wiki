@@ -312,6 +312,12 @@ sh -c "printf 'install esp4 /bin/false\ninstall esp6 /bin/false\ninstall rxrpc /
 # Copy Fail
 echo "install algif_aead /bin/false" | sudo tee /etc/modprobe.d/manual-disable-algif_aead.conf
 
+# CIFSwitch
+cat > /etc/modprobe.d/blacklist-cifs.conf << EOF
+ blacklist cifs 
+ install cifs /bin/false
+ EOF
+
 shutdown -r now
 
 ```
