@@ -1,5 +1,3 @@
-# Best Practices
-
 Firefly is a shared resource used by many people. The (poor) behavior of one application can impact the performance of others if the application causes the network or fileserver to degrade.
 
 It is everyone's responsibility to ensure the cluster remains healthy and accessible for all.
