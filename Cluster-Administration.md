@@ -17,6 +17,14 @@ See MAAS Notes for relevant details.
 | hen | 10.152.219.28 | login |
 | sheep | 10.152.219.30 | DNS, DHCP, WikiJS, MagicINFO |
 
+### Adding Users
+
+```bash
+jc@sheep
+vi create_users
+bash create_users
+```
+
 ### Troubleshooting
 
 By reboot of sheep, DNS may not start properly:
