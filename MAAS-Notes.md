@@ -12,6 +12,11 @@ sudo snap restart maas
 sudo snap services maas.pebble
 ```
 
+# Root access on compute nodes
+
+* ssh jc@10.152.219.70
+* ssh ubuntu@t38cn0XX
+
 # Todo
 
 On reboot following things aren't automatic
