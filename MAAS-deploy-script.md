@@ -142,14 +142,13 @@ sudo update-initramfs -u
 
 nvidia-smi -pm 1
 
-if [[ $HOSTNAME == "t38cn056" ]]; then
-    #nvidia-smi -mig 1
-
-    nvidia-smi mig -i 0  -cgi 14,1g.24gb -C
-    nvidia-smi mig -i 1  -cgi 14,1g.24gb -C
-    nvidia-smi mig -i 2  -cgi 14,1g.24gb -C
-    nvidia-smi mig -i 3  -cgi 14,1g.24gb -C
-fi
+#if [[ $HOSTNAME == "t38cn056" ]]; then
+#    #nvidia-smi -mig 1
+#    nvidia-smi mig -i 0  -cgi 14,1g.24gb -C
+#    nvidia-smi mig -i 1  -cgi 14,1g.24gb -C
+#    nvidia-smi mig -i 2  -cgi 14,1g.24gb -C
+#    nvidia-smi mig -i 3  -cgi 14,1g.24gb -C
+#fi
 
 exit 0
 EOF
