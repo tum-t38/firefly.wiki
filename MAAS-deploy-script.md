@@ -121,7 +121,8 @@ EOF
 sudo update-initramfs -u
 
 sudo modprobe -r nouveau
-sudo sh /apps/gpu-drivers/cuda_12.9.1_575.57.08_linux.run --silent --driver
+#sudo sh /apps/gpu-drivers/cuda_12.9.1_575.57.08_linux.run --silent --driver
+sudo bash /apps/gpu-drivers/NVIDIA-Linux-x86_64-620.70.06.run --silent
 sudo update-initramfs -u
 
 
